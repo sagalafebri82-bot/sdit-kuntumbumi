@@ -38,14 +38,10 @@ export default async function AdminLoginPage() {
             fontSize: '.83rem',
             color: 'var(--slate-500)',
             display: 'flex',
-            justifyContent: 'space-between',
+            justifyContent: 'center',
             alignItems: 'center',
-            gap: 10,
           }}
         >
-          <span>
-            Akun default: <code>admin</code> / <code>admin123</code>
-          </span>
           <Link href="/">&larr; Website</Link>
         </div>
       </div>
