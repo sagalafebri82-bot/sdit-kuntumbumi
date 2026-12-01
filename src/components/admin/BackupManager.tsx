@@ -2,8 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { roleLabel } from '@/lib/auth';
-import { formatTanggal } from '@/lib/helpers';
+import { formatTanggal, roleLabel } from '@/lib/shared';
 
 export interface LogRow {
   id: number;

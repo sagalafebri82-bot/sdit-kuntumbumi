@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { roleLabel } from '@/lib/auth';
+import { roleLabel } from '@/lib/shared';
 
 export interface AdminUserRow {
   id: number;

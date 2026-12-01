@@ -2,16 +2,10 @@ import crypto from 'crypto';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { NextResponse } from 'next/server';
+import { AdminRole, AdminSession, roleLabel } from './shared';
 
-export type AdminRole = 'superadmin' | 'admin' | 'panitia_ppdb' | 'editor';
-
-export interface AdminSession {
-  id: number;
-  username: string;
-  nama_lengkap: string;
-  role: AdminRole;
-  exp: number;
-}
+export type { AdminRole, AdminSession };
+export { roleLabel };
 
 const COOKIE_NAME = 'kb_admin_session';
 
@@ -118,19 +112,4 @@ export function clearSessionCookie(res: NextResponse): void {
     path: '/',
     maxAge: 0,
   });
-}
-
-export function roleLabel(role: string): string {
-  switch (role) {
-    case 'superadmin':
-      return 'Super Admin';
-    case 'admin':
-      return 'Admin Sekolah';
-    case 'panitia_ppdb':
-      return 'Panitia PPDB';
-    case 'editor':
-      return 'Editor Konten';
-    default:
-      return role;
-  }
 }

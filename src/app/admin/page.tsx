@@ -35,7 +35,6 @@ export default async function AdminDashboardPage({
     galeriRes,
     pesanRes,
     latestPpdbRes,
-    logsRes,
   ] = await Promise.all([
     supabase.from('ppdb_pendaftar').select('*', { count: 'exact', head: true }),
     supabase
@@ -67,10 +66,24 @@ export default async function AdminDashboardPage({
       )
       .order('id', { ascending: false })
       .limit(6),
-    session.role === 'superadmin'
-      ? supabase.from('activity_logs').select('*').order('id', { ascending: false }).limit(10)
-      : Promise.resolve({ data: [] }),
   ]);
+
+  let recentLogs: Array<{
+    id: number;
+    created_at: string;
+    username: string;
+    role: string;
+    aksi: string;
+    detail: string | null;
+  }> = [];
+  if (session.role === 'superadmin') {
+    const logsRes = await supabase
+      .from('activity_logs')
+      .select('id, created_at, username, role, aksi, detail')
+      .order('id', { ascending: false })
+      .limit(10);
+    recentLogs = logsRes.data || [];
+  }
 
   const canPpdb = ['superadmin', 'admin', 'panitia_ppdb'].includes(session.role);
   const canContent = ['superadmin', 'admin', 'editor'].includes(session.role);
@@ -312,14 +325,14 @@ export default async function AdminDashboardPage({
                   </tr>
                 </thead>
                 <tbody>
-                  {!logsRes.data || logsRes.data.length === 0 ? (
+                  {recentLogs.length === 0 ? (
                     <tr>
                       <td colSpan={5} style={{ textAlign: 'center' }}>
                         Belum ada catatan aktivitas.
                       </td>
                     </tr>
                   ) : (
-                    logsRes.data.map((log) => (
+                    recentLogs.map((log) => (
                       <tr key={log.id}>
                         <td style={{ whiteSpace: 'nowrap' }}>
                           {formatTanggal(log.created_at, true)}

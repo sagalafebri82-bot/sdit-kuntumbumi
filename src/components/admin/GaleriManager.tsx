@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { GaleriItem } from '@/components/GalleryGrid';
-import { formatTanggal, resolveMediaUrl } from '@/lib/helpers';
+import { formatTanggal, resolveMediaUrl } from '@/lib/shared';
 
 export default function GaleriManager({ items }: { items: GaleriItem[] }) {
   const router = useRouter();

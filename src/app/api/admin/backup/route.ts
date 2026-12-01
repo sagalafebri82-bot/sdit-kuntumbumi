@@ -111,11 +111,11 @@ export async function GET(request: Request) {
       }
     }
 
-    const zipBuffer = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
+    const zipBlob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
     const filename = `backup-website-lengkap-${timestamp}.zip`;
     await logActivity(auth.session, 'Backup Website Lengkap', `Mengunduh ${filename}`);
 
-    return new NextResponse(new Uint8Array(zipBuffer), {
+    return new NextResponse(zipBlob, {
       status: 200,
       headers: {
         'Content-Type': 'application/zip',

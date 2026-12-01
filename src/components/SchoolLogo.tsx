@@ -1,4 +1,4 @@
-import { ProfilSekolah } from '@/lib/helpers';
+import { ProfilSekolah } from '@/lib/shared';
 
 export default function SchoolLogo({
   profil,

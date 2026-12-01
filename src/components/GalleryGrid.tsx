@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { formatTanggal, resolveMediaUrl } from '@/lib/helpers';
+import { formatTanggal, resolveMediaUrl } from '@/lib/shared';
 
 export interface GaleriItem {
   id: number;

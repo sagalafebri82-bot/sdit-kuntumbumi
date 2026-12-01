@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { formatWhatsappUrl, PengaturanPPDB, ProfilSekolah } from '@/lib/helpers';
+import { formatWhatsappUrl, PengaturanPPDB, ProfilSekolah } from '@/lib/shared';
 import SchoolLogo from './SchoolLogo';
 
 export default function PublicLayout({

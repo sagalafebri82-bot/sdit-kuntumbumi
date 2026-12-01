@@ -3,8 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { AdminRole, AdminSession, roleLabel } from '@/lib/auth';
-import { ProfilSekolah } from '@/lib/helpers';
+import { AdminRole, AdminSession, ProfilSekolah, roleLabel } from '@/lib/shared';
 import SchoolLogo from './SchoolLogo';
 
 const MENUS: Array<{

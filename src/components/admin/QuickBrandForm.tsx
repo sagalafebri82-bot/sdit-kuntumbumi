@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import SchoolLogo from '@/components/SchoolLogo';
-import { ProfilSekolah, resolveMediaUrl } from '@/lib/helpers';
+import { ProfilSekolah, resolveMediaUrl } from '@/lib/shared';
 
 export default function QuickBrandForm({ profil }: { profil: ProfilSekolah }) {
   const router = useRouter();

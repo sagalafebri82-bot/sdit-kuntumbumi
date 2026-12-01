@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { formatTanggal, PengaturanPPDB, ppdbStatusBadgeClass } from '@/lib/helpers';
+import { formatTanggal, PengaturanPPDB, ppdbStatusBadgeClass } from '@/lib/shared';
 
 export interface PpdbListRow {
   id: number;

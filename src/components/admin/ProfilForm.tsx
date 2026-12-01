@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { ProfilSekolah, resolveMediaUrl } from '@/lib/helpers';
+import { ProfilSekolah, resolveMediaUrl } from '@/lib/shared';
 
 export default function ProfilForm({ profil }: { profil: ProfilSekolah }) {
   const router = useRouter();

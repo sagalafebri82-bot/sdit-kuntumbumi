@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { formatTanggal, resolveMediaUrl } from '@/lib/helpers';
+import { formatTanggal, resolveMediaUrl } from '@/lib/shared';
 
 export interface BeritaRow {
   id: number;
