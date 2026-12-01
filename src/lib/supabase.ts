@@ -48,7 +48,6 @@ export async function ensureDefaultAdminsHashed(): Promise<void> {
   if (defaultAdminsChecked || !isSupabaseConfigured()) {
     return;
   }
-  defaultAdminsChecked = true;
 
   try {
     const supabase = getSupabaseAdmin();
@@ -57,25 +56,60 @@ export async function ensureDefaultAdminsHashed(): Promise<void> {
       __INIT_PANITIA123__: 'panitia123',
     };
 
-    const { data: rows } = await supabase
+    const { count, error: countErr } = await supabase
+      .from('admins')
+      .select('*', { count: 'exact', head: true });
+
+    if (countErr) {
+      return;
+    }
+
+    if ((count ?? 0) === 0) {
+      const adminHash = await bcrypt.hash('admin123', 10);
+      const panitiaHash = await bcrypt.hash('panitia123', 10);
+      await supabase.from('admins').insert([
+        {
+          nama_lengkap: 'Administrator Utama',
+          username: 'admin',
+          password_hash: adminHash,
+          role: 'superadmin',
+          is_active: true,
+        },
+        {
+          nama_lengkap: 'Panitia PPDB SDIT Kuntum Bumi',
+          username: 'panitia',
+          password_hash: panitiaHash,
+          role: 'panitia_ppdb',
+          is_active: true,
+        },
+      ]);
+      defaultAdminsChecked = true;
+      return;
+    }
+
+    const { data: rows, error: selErr } = await supabase
       .from('admins')
       .select('id, password_hash')
       .in('password_hash', Object.keys(defaults));
 
-    if (!rows || rows.length === 0) {
+    if (selErr) {
       return;
     }
 
-    for (const row of rows) {
-      const plain = defaults[row.password_hash];
-      if (plain) {
-        const hashed = await bcrypt.hash(plain, 10);
-        await supabase
-          .from('admins')
-          .update({ password_hash: hashed })
-          .eq('id', row.id);
+    if (rows && rows.length > 0) {
+      for (const row of rows) {
+        const plain = defaults[row.password_hash];
+        if (plain) {
+          const hashed = await bcrypt.hash(plain, 10);
+          await supabase
+            .from('admins')
+            .update({ password_hash: hashed })
+            .eq('id', row.id);
+        }
       }
     }
+
+    defaultAdminsChecked = true;
   } catch {
     defaultAdminsChecked = false;
   }

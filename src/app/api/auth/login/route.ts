@@ -24,11 +24,18 @@ export async function POST(request: Request) {
     }
 
     const supabase = getSupabaseAdmin();
-    const { data: admin } = await supabase
+    const { data: admin, error: queryErr } = await supabase
       .from('admins')
       .select('*')
       .eq('username', username)
       .maybeSingle();
+
+    if (queryErr) {
+      return NextResponse.json(
+        { error: `Koneksi database admin bermasalah: ${queryErr.message}` },
+        { status: 500 }
+      );
+    }
 
     if (!admin) {
       return NextResponse.json({ error: 'Username atau password salah.' }, { status: 401 });
@@ -41,7 +48,19 @@ export async function POST(request: Request) {
       );
     }
 
-    const valid = await bcrypt.compare(password, admin.password_hash);
+    let valid = false;
+    if (admin.password_hash === '__INIT_ADMIN123__' && password === 'admin123') {
+      const hashed = await bcrypt.hash('admin123', 10);
+      await supabase.from('admins').update({ password_hash: hashed }).eq('id', admin.id);
+      valid = true;
+    } else if (admin.password_hash === '__INIT_PANITIA123__' && password === 'panitia123') {
+      const hashed = await bcrypt.hash('panitia123', 10);
+      await supabase.from('admins').update({ password_hash: hashed }).eq('id', admin.id);
+      valid = true;
+    } else {
+      valid = await bcrypt.compare(password, admin.password_hash);
+    }
+
     if (!valid) {
       return NextResponse.json({ error: 'Username atau password salah.' }, { status: 401 });
     }
